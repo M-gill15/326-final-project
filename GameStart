@@ -1,0 +1,95 @@
+class GameStart:
+    """ Opening of the game - provides starting screen and rules
+
+    Attributes:
+        acknowledged (bool): Whether the player has acknowledged
+            the game introduction.
+
+    Author: Milo
+    """
+class GameStart:
+    GAME_TITLE = "Yttrium"
+
+    def __init__(self):
+        """ Initializes the game's introduction.
+        
+            Args:
+                title (str): The title displayed on the welcome screen.
+        
+            Author: Milo
+            Techniques claimed: None.
+         """
+        self.acknowledged = False
+
+
+    def welcome_screen(self):
+        """ Displays the intro screen & explains the game, holds until the player accepts.
+
+        Returns:
+            (bool): True - when player selects "yes" to end the intro.
+
+        Side Effects:
+            Changes the "acknowledged" attribute.
+
+        Author: Milo
+        Technique: Dictionary/List comprehension.
+        """
+        print("\n" + "." * 80)
+        print(f"WELCOME TO {self.GAME_TITLE}!!")
+        print("." * 80)
+
+        print(
+            "\nThis is a survival-based adventure game where "
+            "your decisions determine what happens to your character."
+        )
+        
+        # dictionary
+        game_rules = {
+    "Health": "Health decreases when your character is injured.",
+    "Hunger": "Hunger increases when your character exerts.",
+    "SUPPLIES": "Supplies can help you (ex: remedies can help with recovery).",
+    "CHOICES": "Your decisions influence your character's survival."
+        }
+        # comprehension
+        instructions = [
+    f"{rule}: {description}"
+    for rule, description in game_rules.items()
+        ]
+        for instruction in instructions:
+            print(instruction)
+
+        while not self.acknowledged:
+            response = input(
+                "\nWould you like to start the game? (yes/no): "
+            ).strip().lower()
+
+            if response == "yes":
+                self.acknowledged = True
+                print("\nAcknowledged. Beginning...")
+            elif response == "no":
+                print(
+                    "\nYou must accept the game rules before playing"
+                    "Enter yes when you are ready."
+                )
+            else:
+                print("Enter either yes or no.")
+        return self.acknowledged
+
+
+
+    def start_game(self):
+        """ Starts user at the intro and then starts gameplay.
+
+        Side Effects:
+            Starts game.
+
+        """
+        self.welcome_screen()
+
+       # if self.acknowledged:
+            # start game
+            
+            
+if __name__ == "__main__":
+    game = GameStart()
+    game.welcome_screen()
