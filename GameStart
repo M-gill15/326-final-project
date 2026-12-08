@@ -8,7 +8,7 @@ class GameStart:
     Author: Milo
     """
 class GameStart:
-    GAME_TITLE = "Yttrium"
+    GAME_TITLE = "Yttrium's The Forest"
 
     def __init__(self):
         """ Initializes the game's introduction.
