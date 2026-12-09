@@ -33,7 +33,7 @@ def progression(scenario, player_choices, player_stats):
         print("\n[OUTCOME]\n The unicorn jumps off the bridge entirely. Watching it run into the clouds inspires you.\n(+10 to all stats)")
         player_stats["health"] += 10
         player_stats["hunger"] += 10
-        player_stats["water"] += 10
+        player_stats["thirst"] += 10
 
     
     # 3. Turn added to travel log

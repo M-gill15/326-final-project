@@ -20,8 +20,3 @@ def update_stats(stats, changes):
     
     return stats
 
-"""Mock:"""
-stats = {"health": 80, "hunger": 95}
-changes = {"health": -20, "hunger": 10}
-
-print(update_stats(stats, changes))
