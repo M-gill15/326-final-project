@@ -37,17 +37,38 @@ class GameStart:
         print("\n" + "." * 80)
         print(f"WELCOME TO {self.GAME_TITLE}!!")
         print("." * 80)
-
-        print(
-            "\nThis is a survival-based adventure game where "
-            "your decisions determine what happens to your character."
-        )
+        forest = r"""
+     ⠀⠀  ⣼⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀.⣿⢸⣦
+⠀⠀⠀⢀⣼⣦⠀⠀⣠⣿⣿⣦⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣼⣆⠀⠀⠈⠻⠿:
+⠀⠀⠒⣿⣿⣿⠓⠀⠀⠻⣿⣿⠀⢀⣴⣿⣦⡀⠀⢀⣾⣦⠘⢿⣿⣧⡀⠀⠀⠀
+⠀⢀⣴⣿⡿⢃⡄⠈⡻⣿⣟⣍⣐⠙⣿⡿⠋⠡⠽⣿⣿⣿⠓⠀⠙⢇⠀⠀⠀⠀
+⠀⠿⣿⠟⢁⣾⣿⣦⣀⠘⠿⠟⢁⣼⣿⣿⣷⠂⣴⣿⣿⣿⣆⠘⢶⣶⣿⠶⠤⢀⣼⣦⠀
+⠀⣀⣀⡀⢉⣿⣿⣿⡍⠀⢀⣀⡙⢿⠿⢯⣤⣾⣿⣿⣿⣿⣿⣷⣄⠙⢿⣦⠒⣿⣿⣿⠓⠀
+⠀⠟⠋⣠⣾⣿⣿⣿⣿⣦⣌⠉⠠⣤⣤⣤⡌⢙⣿⣿⣿⣿⣿⣿⠛⠛⠂⢈⣙⣿⣿⣿⣷⣄
+⠀⠀⣉⡩⣻⣿⣿⣿⣿⣏⠉⣉⣀⣈⠙⠋⣠⣿⣿⣿⣿⣿⣿⣿⣆⠙⠛⣿⣿⣿⣿⣿⣷⠉⠀
+⠀⠀⠻⣴⣿⣿⣿⣿⣿⣿⣷⣌⠉⢁⣴⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣄⣴⣿⣿⣿⣿⣿⣷.
+⠀⠴⢾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠦⠊⣙⠛⠛⠛⢟⠛⠛⠛⠛⠴⢾⣿⣿⣿⣿⣿⣿⣿⣿⣿⠦⠀⠀⠀
+⠀⠀⣦⣤⡄⢉⣉⣉⣉⠉⣡⣤⠀⠀⠀⣿⣿⣷⠀⢰⣿⣿⡗⢾⣿⣿⠀⠀⣿⣿⣿⢸
+⠀⠀⣿⣿⡇⣸⣿⣿⣿⡄⢻⣿⠀⠀⠀⣿⣿⣿⠄⢸⣿⣿⡇⢸⣿⣿⠀⠀ ⣿⣿⣿⠀
+⠀⠀⣿⣿⠁⣿⣿⣿⣿⡇⠸⡿⡀⠀⠀⣿⣿⣿⠠⢸⣿⣿⣇⠸⣿⣿⢆ ⣿⣿⣿⢸⠀⠀⠀
+⠀⠀⠛⠛⠀⣿⣿⣿⣿⡇⠀⠿⠿⢸⠀⠉⠉⡉⠁⢸⣿⣿⣿⠀⠿⠿⠀⣸⣿⣿⣿⢸⠀⠀
+    .⠀⠛⠛⠛⠛⠃⠀... ⠀⠀⠈⠐⠒⠮⠭⠟⠛⠒⠒⠒⠚⠀⠀⠀
+        """
+        print(forest)
         
+        print("." * 80)
+        print(
+            "\nThis is a survival-based adventure game where your decisions determine "
+            "\nwhat happens to your character."
+            "\nManage your resources wisely to escaoe the forest!"
+        )
+        print("." * 80)
         # dictionary
         game_rules = {
     "Health": "Health decreases when your character is injured.",
     "Hunger": "Hunger increases when your character exerts.",
-    "SUPPLIES": "Supplies can help you (ex: remedies can help with recovery).",
+    "Thirst": "Thirst increases when your character is dehydrated or ill.",
+    "SUPPLIES": "Supplies can help you (ex: remedies can help with wounds).",
     "CHOICES": "Your decisions influence your character's survival."
         }
         # comprehension
@@ -66,6 +87,7 @@ class GameStart:
             if response == "yes":
                 self.acknowledged = True
                 print("\nAcknowledged. Beginning...")
+                print (forest)
             elif response == "no":
                 print(
                     "\nYou must accept the game rules before playing"
