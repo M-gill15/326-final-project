@@ -4,7 +4,6 @@ from distance_remain import distance_remaining
 
 CORE_STATS = ("health", "hunger", "thirst")
 TARGET_DISTANCE = 10
-WIN_STAT_MINIMUM = 50
 
 def check_loss(player_stats):
     """ If one of the player stats reach 0, the game ends with a messge
@@ -96,11 +95,11 @@ def progression(scenario, player_stats):
         
         player_stats = update_stats(player_stats, penalties)
         
-        if used_remedy:
-            player_stats["items"].remove("remedy")
-            player_stats["condition"] = None
-            player_stats["untreated_turns"] = 0
-            print("(The remedy you had was used up!)")
+    if used_remedy:
+        player_stats["items"].remove("remedy")
+        player_stats["condition"] = None
+        player_stats["untreated_turns"] = 0
+        print("(The remedy you had was used up!)")
         
     return player_stats
     
@@ -134,7 +133,6 @@ def main():
                 {"prompt": "The brushline where you see something rustle in grass.",
                 "outcome": "Stepping into the brush, a rabbit runs off. You find the hikers bag it was chewing on",
                 "stats": {"hunger": 10},
-                "distance": 1,
                 "items": "remedy"},
                 
                 # Neutral choice
@@ -146,9 +144,9 @@ def main():
                 # Bad Choice
                 {"prompt": "The hiking trail where no bugs or birds call.",
                 "outcome": "The animals were silent for a reason. You feel the eyes of something large watching you. Hearing heavy footsteps behind you, you scramble up the path.",
-                "stats": {"health": -10, "thirst": -5},   
+                "stats": {"health": 10, "thirst": -5},   
                 "distance": 1,
-                "condition": "exhaustion"},
+                "condition": "exhaution"},
             ],
         },
         {
@@ -181,3 +179,22 @@ def main():
             ],
         },
     ]
+    
+    for s in scenarios:
+        player_stats = progression(s, player_stats)
+        remaining = distance_remaining(player_stats["travel_log"], TARGET_DISTANCE)
+        
+        print(
+            f"Stats = Health {player_stats['health']}, "
+            f"Hunger = {player_stats['hunger']}, Thirst: {player_stats['thirst']}"
+            f"Distance Remaining: {remaining} days"
+        )
+        
+        if check_loss(player_stats):
+            return
+        if remaining == 0:
+            print("\nYou survived Yttrailum! You made it out alive!")
+            return
+
+if __name__ == "__main__":
+    main()
