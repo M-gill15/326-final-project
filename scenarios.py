@@ -3,6 +3,7 @@ from debuff import debuff
 from distance_remain import distance_remaining
 
 CORE_STATS = ("energy", "hunger", "thirst")
+TARGET_DISTANCE = 10
 
 def check_loss(player_stats):
     """ If one of the player stats reach 0, the game ends with a messge
@@ -47,9 +48,26 @@ def progression(scenario, player_stats):
         if choice in ("1", "2", "3", ):
             break
         print("Select 1, 2, or 3.")
-    
+            
     player_choice = choices[int(choice) - 1]
     print(f"\n[OUTCOME]\n {player_choice['outcome']}")
+    
+    # Stat changes to player
+    changes = player_choice.get("stats", {})
+    player_stats = update_stats (player_stats, changes)
+    for stat, change in changes.item():
+        print(f"({change:+d} {stat.capitalize()})")
+    
+    # Days traveled (Turn counter)
+    traveled = player_choice.get("distance", 0)
+    player_stats["travel_log"].append(traveled)
+    print(f"+{traveled} days traveled")
+    
+    # Gained item
+    if "item" in player_choice:
+        player_stats["items"].append(player_choice["item"])
+        print(f"Gained {player_choice['item']}")
+    
     
     
     return player_stats
