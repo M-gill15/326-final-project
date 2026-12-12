@@ -21,16 +21,13 @@
 
 ## 2. How to Run the Program
 
-1. Download or clone the Yttrium GitHub repository.
-2. Make sure all required Python files are saved in the same directory.
-3. Open a terminal in the project directory.
-4. Run the following command:
+1. Run the following command:
 
    ```bash
    python scenarios.py
    ```
 
-5. Enter "yes" once you understand the basic rules and premise, if prompted.
+2. Enter "yes" once you understand the basic rules and premise, if prompted.
 
 ## 3. How to Use the Program and Interpret Its Output
 
