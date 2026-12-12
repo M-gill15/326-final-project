@@ -1,3 +1,7 @@
+from player_stats import update_stats
+from debuff import debuff
+from distance_remain import distance_remaining
+
 CORE_STATS = ("energy", "hunger", "thirst")
 
 def check_loss(player_stats):
@@ -47,6 +51,7 @@ def progression(scenario, player_stats):
     player_choice = choices[int(choice) - 1]
     print(f"\n[OUTCOME]\n {player_choice['outcome']}")
     
+    
     return player_stats
     
     
@@ -55,7 +60,7 @@ def main():
     
     player_stats = {"energy": 50, "hunger": 50, "thirst": 50, "items": []}
     
-    scenario = [
+    scenarios = [
         {
             "title": ("[Choosing a path]"),
             
