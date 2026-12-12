@@ -4,6 +4,7 @@ from distance_remain import distance_remaining
 
 CORE_STATS = ("health", "hunger", "thirst")
 TARGET_DISTANCE = 10
+WIN_STAT_MINIMUM = 50
 
 def check_loss(player_stats):
     """ If one of the player stats reach 0, the game ends with a messge
@@ -95,11 +96,11 @@ def progression(scenario, player_stats):
         
         player_stats = update_stats(player_stats, penalties)
         
-    if used_remedy:
-        player_stats["items"].remove("remedy")
-        player_stats["condition"] = None
-        player_stats["untreated_turns"] = 0
-        print("(The remedy you had was used up!)")
+        if used_remedy:
+            player_stats["items"].remove("remedy")
+            player_stats["condition"] = None
+            player_stats["untreated_turns"] = 0
+            print("(The remedy you had was used up!)")
         
     return player_stats
     
@@ -144,7 +145,7 @@ def main():
                 # Bad Choice
                 {"prompt": "The hiking trail where no bugs or birds call.",
                 "outcome": "The animals were silent for a reason. You feel the eyes of something large watching you. Hearing heavy footsteps behind you, you scramble up the path.",
-                "stats": {"health": 10, "thirst": -5},   
+                "stats": {"health": -10, "thirst": -5},   
                 "distance": 1,
                 "condition": "exhaution"},
             ],
@@ -186,14 +187,26 @@ def main():
         
         print(
             f"Stats = Health {player_stats['health']}, "
-            f"Hunger = {player_stats['hunger']}, Thirst: {player_stats['thirst']}"
+            f"Hunger = {player_stats['hunger']}, Thirst: {player_stats['thirst']}, "
             f"Distance Remaining: {remaining} days"
         )
         
         if check_loss(player_stats):
             return
         if remaining == 0:
-            print("\nYou survived Yttrailum! You made it out alive!")
+            if all(player_stats[stat] >= WIN_STAT_MINIMUM for stat in CORE_STATS):
+             print("\nYou survived Yttrailum! You made it out alive!")
+            else:
+                low_stats = [
+                    f"{stat} ({player_stats[stat]}/{WIN_STAT_MINIMUM})"
+                    for stat in CORE_STATS
+                    if player_stats[stat] < WIN_STAT_MINIMUM
+                ]
+                print(
+                    "\n[GAME OVER]\n You weren't strong enough to escape Yttralium...\n"
+                    f"Stats needed: {WIN_STAT_MINIMUM}, \nStats Held: {low_stats}"
+                )
+            
             return
 
 if __name__ == "__main__":
