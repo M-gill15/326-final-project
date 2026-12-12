@@ -1,41 +1,87 @@
-from player_stats import update_stats
+CORE_STATS = ("energy", "hunger", "thirst")
 
-def progression(scenario, player_choices, player_stats):
-    """ Scenarios occur every turn until reaching 10 total scenarios
+def check_loss(player_stats):
+    """ If one of the player stats reach 0, the game ends with a messge
+   
+    Args:
+        player_stats(dict): The players current stats
+        
+    Returns:
+        bool: True if a stat reaches 0, False otherwise
+        
+    Side effects:
+        Ends game and prints message 
+    """
+    for stat in CORE_STATS:
+        if player_stats[stat] <= 0:
+            print(f"\n[GAME OVER]\n You were lost in Yttrailium... \nYour {stat} hit 0.")
+            return True
+        return False
+
+
+def progression(scenario, player_stats):
+    """ Scenarios will occur every turn until reaching 10 total scenarios
     
     Args:
-        scenario (str): Presents an event to the player
-        player_choices(str): The players selected choice (Good/Neutral/Bad)
+        scenario (str): Gives the player the scenarios title and choices
         player_stats(dict): The players current stats
     
     Returns:
-        dict[str, int]: Updates stats
+        dict[str, int]: Updates stats after choice outcome
     
     Side effects:
-    Progresses towards finale destination
+        Asks for user input, returns scenario outcome, and changes player stats
     """
+    print(f"\n[EVENT] {scenario['title]']}\n{scenario['text']}\n")
+    
+    choices = list(scenario["choices"])
+    for i, c in enumerate(choices, 1):
+        print(f"({i}) {c['prompt']}")
+    
+    while True:
+        choice = input("\n[CHOICE]\n Select 1-3: ").strip()
+        if choice in ("1", "2", "3", ):
+            break
+        print("Select 1, 2, or 3.")
+    
+    player_choice = choices[int(choice) - 1]
+    print(f"\n[OUTCOME]\n {player_choice['outcome']}")
+    
+    return player_stats
+    
     
     # 1. Event
-    scenario = "\n[EVENT]\nA unicorn blocks your path on the bridge!"
-    print(f"{scenario}")
-    print("\n(1) Squeeze past quietly \n(2) Bribe it with food \n(3) Scare it off\n")
-    player_choices = input("\n[CHOICE]\n Select your choice: ").strip()
+def main():
     
-    # 2. Player choices  
-    # Bad Choice
-    if player_choices == "1":
-        print("\n[OUTCOME]\n The boards beneath creak. You get kicked in the neck!\n(-20 Health)\n")
-        update_stats(player_stats, {"health": -20})
-    # Neutral Choice
-    elif player_choices == "2":
-        print("\n[OUTCOME]\n The unicorn sniffs your pocket and eats your snacks. It lets you pass.\n(-5 Hunger)\n")
-        update_stats(player_stats, {"hunger": -5})
-    # Good Choice
-    elif player_choices == "3":
-        print("\n[OUTCOME]\n The unicorn jumps off the bridge entirely. Watching it run into the clouds inspires you.\n(+10 to all stats)")
-        update_stats(player_stats, {"health": 10, "hunger": 10, "thirst": 10})
+    player_stats = {"energy": 50, "hunger": 50, "thirst": 50, "items": []}
+    
+    scenario = [
+        {
+            "title": ("[Choosing a path]"),
+            
+            "text": 
+        ("After a rough night, you wake up in an uncanny place."
+        "The fog clears as you explore, revealing three different paths. \n Which do you take?"),
+            
+            "choices": [
+                # Good choice
+                {"prompt": "The brushline where you see something rustle in grass.",
+                "outcome": "Stepping into the brush, a rabbit runs off. You find the hikers bag it was chewing on",
+                "stats": {"hunger": 10},
+                "item": "remedy"},
+                
+                # Neutral choice
+                {"prompt": "The treeline that still holds the morning fog.",
+                "outcome": "Passing into the treeline, the fog adds to your paranoia. It takes you longer to get out of the woods.",
+                "stats": {"energy": -5}},
+                
+                # Bad Choice
+                {"prompt": "The hiking trail where no bugs or birds call.",
+                "outcome": "The animals were silent for a reason. You feel the eyes of something large watching you. Hearing heavy footsteps behind you, you scramble up the path.",
+                "stats": {"energy": 10, "water": -5}},   
+            ],
+        },
+    ]
 
-    
-    # 3. Turn added to travel log
-    # travel_log.append(1)
-    return player_stats
+if __name__ == "__main__":
+    main()
