@@ -121,6 +121,7 @@ def main():
     
     scenarios = [
         {
+            # Day 1
             "title": ("\n[Choosing a path]"),
             
             "text": 
@@ -146,6 +147,35 @@ def main():
                 "stats": {"health": 10, "thirst": -5},   
                 "distance": 1,
                 "condition": "exhaution"},
+            ],
+        },
+        {
+            # Day 2
+            "title": ("\n[Solid Snake]"),
+                    
+            "text": 
+            ("Trying to remember where you were last night leaves you careless."
+            "\nYou hear a snake hissing from its clutch of eggs in front of you.\nThe only way is forward. What do you do?"),
+                    
+            "choices": [
+             # Good choice
+             {"prompt": "Slowly move around it.",
+            "outcome": "The snake eyes you warily, letting you pass as it defends its eggs. The way ahead is clear",
+            "stats": {"health": 10},
+            "distance": 1},
+                        
+             # Neutral choice
+            {"prompt": "Toss a rock at it.",
+            "outcome": "he pebble you threw bounces off its head. The snake hisses and lunges at you from atop its clutch. You take the long way around, thinking of scrambled eggs.",
+            "stats": {"hunger": -5},
+            "distance": 1},
+                        
+            # Bad Choice
+            {"prompt": "Run past it.",
+            "outcome": "You trip over your untied laces in a hurry, faceplanting next to it. The snake bites you on the nose before you scream and run off",
+            "stats": {"health": -10, "thirst": -5},   
+            "distance": 1,
+            "condition": "illness"},
             ],
         },
     ]
