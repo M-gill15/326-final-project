@@ -105,7 +105,7 @@ def progression(scenario, player_stats):
     return player_stats
     
     
-    # 1. Event
+
 def main():
     
     player_stats = {
