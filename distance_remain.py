@@ -21,8 +21,7 @@ def distance_remaining(travel_log, target_distance):
         
     distance_remaining = target_distance - distance_traveled
     
-    if distance_remaining < 0:
-        distance_remaining = 0
+    distance_remaining = 0 if distance_remaining < 0 else distance_remaining
     
     return distance_remaining
 
