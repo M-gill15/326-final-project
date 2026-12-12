@@ -2,7 +2,7 @@ from player_stats import update_stats
 from debuff import debuff
 from distance_remain import distance_remaining
 
-CORE_STATS = ("energy", "hunger", "thirst")
+CORE_STATS = ("health", "hunger", "thirst")
 TARGET_DISTANCE = 10
 
 def check_loss(player_stats):
@@ -21,7 +21,7 @@ def check_loss(player_stats):
         if player_stats[stat] <= 0:
             print(f"\n[GAME OVER]\n You were lost in Yttrailium... \nYour {stat} hit 0.")
             return True
-        return False
+    return False
 
 
 def progression(scenario, player_stats):
@@ -37,7 +37,7 @@ def progression(scenario, player_stats):
     Side effects:
         Asks for user input, returns scenario outcome, and changes player stats
     """
-    print(f"\n[EVENT] {scenario['title]']}\n{scenario['text']}\n")
+    print(f"\n[EVENT] {scenario['title']}\n{scenario['text']}\n")
     
     choices = list(scenario["choices"])
     for i, c in enumerate(choices, 1):
@@ -55,7 +55,7 @@ def progression(scenario, player_stats):
     # Stat changes to player
     changes = player_choice.get("stats", {})
     player_stats = update_stats (player_stats, changes)
-    for stat, change in changes.item():
+    for stat, change in changes.items():
         print(f"({change:+d} {stat.capitalize()})")
     
     # Days traveled (Turn counter)
@@ -64,10 +64,17 @@ def progression(scenario, player_stats):
     print(f"+{traveled} days traveled")
     
     # Gained item
-    if "item" in player_choice:
-        player_stats["items"].append(player_choice["item"])
-        print(f"Gained {player_choice['item']}")
+    if "items" in player_choice:
+        player_stats["items"].append(player_choice["items"])
+        print(f"Gained {player_choice['items']}")
     
+    # Condtion affliction
+    if "condition" in player_choice:
+        player_stats["condition"] = player_choice["condition"]
+        player_stats["untreated_turns"] = 0
+        print(f"(Inflicted with: {player_choice['condition']})")
+    
+    # Debuff
     
     
     return player_stats
@@ -76,7 +83,15 @@ def progression(scenario, player_stats):
     # 1. Event
 def main():
     
-    player_stats = {"energy": 50, "hunger": 50, "thirst": 50, "items": []}
+    player_stats = {
+        "health": 50, 
+        "hunger": 50, 
+        "thirst": 50, 
+        "items": [],
+        "condition": None
+        }
+    
+
     
     scenarios = [
         {
@@ -84,27 +99,37 @@ def main():
             
             "text": 
         ("After a rough night, you wake up in an uncanny place."
-        "The fog clears as you explore, revealing three different paths. \n Which do you take?"),
+        "\nThe fog clears as you explore, revealing three different paths.\n Which do you take?"),
             
             "choices": [
                 # Good choice
                 {"prompt": "The brushline where you see something rustle in grass.",
                 "outcome": "Stepping into the brush, a rabbit runs off. You find the hikers bag it was chewing on",
                 "stats": {"hunger": 10},
-                "item": "remedy"},
+                "items": "remedy"},
                 
                 # Neutral choice
                 {"prompt": "The treeline that still holds the morning fog.",
                 "outcome": "Passing into the treeline, the fog adds to your paranoia. It takes you longer to get out of the woods.",
-                "stats": {"energy": -5}},
+                "stats": {"health": -5}},
                 
                 # Bad Choice
                 {"prompt": "The hiking trail where no bugs or birds call.",
                 "outcome": "The animals were silent for a reason. You feel the eyes of something large watching you. Hearing heavy footsteps behind you, you scramble up the path.",
-                "stats": {"energy": 10, "water": -5}},   
+                "stats": {"health": 10, "thirst": -5}},   
             ],
         },
     ]
+    
+    for s in scenarios:
+        player_stats = progression(s, player_stats)
+        remaining = distance_remaining(player_stats["travel_log"], TARGET_DISTANCE)
+        
+        print(
+            f"Stats = Health {player_stats['health']}, "
+            f"Hunger = {player_stats['hunger']}, Thirst: {player_stats['thirst']}"
+            f"Distance Remaining: {remaining} days"
+        )
 
 if __name__ == "__main__":
     main()
