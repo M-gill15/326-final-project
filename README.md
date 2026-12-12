@@ -74,4 +74,4 @@ The following table identifies each function or method, its primary author, and 
 | `find_survival_route` | Morgan Fields | Key function with `max()` |
 | `check_loss` | Marcos Rauda Zelaya | Sequence iteration |
 | `distance_remaining` | Daniella Cabatbat | Conditional expressions |
-| `progression` | Marcos Rauda Zelaya | Sequence unpacking |
+| `progression` | Marcos Rauda Zelaya | List mutation |
