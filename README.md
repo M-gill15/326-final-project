@@ -75,3 +75,4 @@ The following table identifies each function or method, its primary author, and 
 | `check_loss` | Marcos Rauda Zelaya | Sequence iteration |
 | `distance_remaining` | Daniella Cabatbat | Conditional expressions |
 | `progression` | Marcos Rauda Zelaya | List mutation |
+| `scenario` | Marcos Rauda Zelaya | Input validation loops |
