@@ -74,9 +74,33 @@ def progression(scenario, player_stats):
         player_stats["untreated_turns"] = 0
         print(f"(Inflicted with: {player_choice['condition']})")
     
-    # Debuff
-    
-    
+    # Debuff (Automatically used 'remedys' when held/gained)
+    if player_stats["condition"] and all(player_stats[s] > 0 for s in CORE_STATS):
+        player_stats["untreated_turns"] += 1
+        used_remedy = "remedy" in player_stats["items"]
+        
+        debuff_result = debuff(
+            player_stats["condition"],
+            player_stats,
+            player_stats["untreated_turns"],
+            used_remedy=used_remedy,
+        )
+        
+        # Damages players stats
+        penalties = {
+            "health": -debuff_result["health_debuff"],
+            "hunger": -debuff_result["hunger"],
+            "thirst": -debuff_result["thirst"]
+        }
+        
+        player_stats = update_stats(player_stats, penalties)
+        
+    if used_remedy:
+        player_stats["items"].remove("remedy")
+        player_stats["condition"] = None
+        player_stats["untreated_turns"] = 0
+        print("(The remedy you had was used up!)")
+        
     return player_stats
     
     
@@ -88,18 +112,20 @@ def main():
         "hunger": 50, 
         "thirst": 50, 
         "items": [],
-        "condition": None
+        "condition": None,
+        "untreated_turns": 0,
+        "travel_log": [],
         }
     
 
     
     scenarios = [
         {
-            "title": ("[Choosing a path]"),
+            "title": ("\n[Choosing a path]"),
             
             "text": 
         ("After a rough night, you wake up in an uncanny place."
-        "\nThe fog clears as you explore, revealing three different paths.\n Which do you take?"),
+        "\nThe fog clears as you explore, revealing three different paths.\nWhich do you take?"),
             
             "choices": [
                 # Good choice
@@ -111,12 +137,15 @@ def main():
                 # Neutral choice
                 {"prompt": "The treeline that still holds the morning fog.",
                 "outcome": "Passing into the treeline, the fog adds to your paranoia. It takes you longer to get out of the woods.",
-                "stats": {"health": -5}},
+                "stats": {"health": -5},
+                "distance": 1},
                 
                 # Bad Choice
                 {"prompt": "The hiking trail where no bugs or birds call.",
                 "outcome": "The animals were silent for a reason. You feel the eyes of something large watching you. Hearing heavy footsteps behind you, you scramble up the path.",
-                "stats": {"health": 10, "thirst": -5}},   
+                "stats": {"health": 10, "thirst": -5},   
+                "distance": 1,
+                "condition": "exhaution"},
             ],
         },
     ]
@@ -130,6 +159,12 @@ def main():
             f"Hunger = {player_stats['hunger']}, Thirst: {player_stats['thirst']}"
             f"Distance Remaining: {remaining} days"
         )
+        
+        if check_loss(player_stats):
+            return
+        if remaining == 0:
+            print("\nYou survived Yttrailum! You made it out alive!")
+            return
 
 if __name__ == "__main__":
     main()
